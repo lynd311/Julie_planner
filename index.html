@@ -33,7 +33,7 @@ button:hover{background:var(--tint)}button.pri{background:var(--deep);border-col
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-list" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="36" rx="7" fill="#a9785a"/><rect x="12" y="13" width="24" height="27" rx="4" fill="#fffaf0"/><rect x="17" y="4" width="14" height="9" rx="4.5" fill="#d99a8b"/><path d="M16 21l2.5 2.5L23 19M16 31l2.5 2.5L23 29" fill="none" stroke="#7f8f5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 22h5M27 32h5" stroke="#cfae84" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="i-dash" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="7" fill="#976442"/><rect x="7" y="9" width="34" height="30" rx="5" fill="#fffaf0"/><path d="M13 32v-7m7 7V21m7 11V25m7 7V17" stroke="#8cb49d" stroke-width="4" stroke-linecap="round"/><path d="M12 20l8-6 7 4 8-6" fill="none" stroke="#d68562" stroke-linejoin="round" stroke-width="2.6"/></symbol><symbol id="i-list" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="36" rx="7" fill="#a9785a"/><rect x="12" y="13" width="24" height="27" rx="4" fill="#fffaf0"/><rect x="17" y="4" width="14" height="9" rx="4.5" fill="#d99a8b"/><path d="M16 21l2.5 2.5L23 19M16 31l2.5 2.5L23 29" fill="none" stroke="#7f8f5c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 22h5M27 32h5" stroke="#cfae84" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-ship" viewBox="0 0 48 48"><rect x="12" y="17" width="9" height="8" rx="1.5" fill="#d99a8b"/><rect x="22" y="17" width="9" height="8" rx="1.5" fill="#94a36f"/><rect x="17" y="8" width="9" height="8" rx="1.5" fill="#e6b867"/><path d="M33 25V12h6v13z" fill="#fffaf0"/><path d="M35 15h2.500v3H35z" fill="#a9785a"/><path d="M5 26h38c-1 7-4 11-8 11H14c-5 0-8-5-9-11z" fill="#7a5433"/><path d="M3 41c4-4 7-4 10.500 0s7 4 10.500 0 7-4 10.500 0 7 4 10.500 0" fill="none" stroke="#a9c0bd" stroke-width="3" stroke-linecap="round"/></symbol>
 <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13C18 8 11 8 5 10v28c6-2 13-2 19 3 6-5 13-5 19-3V10c-6-2-13-2-19 3z" fill="#a9785a"/><path d="M24 14c-5-4-11-4-16-3v24c5-1 11-1 16 3z" fill="#fffaf0"/><path d="M24 14c5-4 11-4 16-3v24c-5-1-11-1-16 3z" fill="#f8ecd6"/><path d="M12 18c3-.4 5 0 8 1.500M12 24c3-.4 5 0 8 1.500" fill="none" stroke="#cfae84" stroke-width="2.200" stroke-linecap="round"/><path d="M31 8h6v15l-3-3-3 3z" fill="#d99a8b"/></symbol>
 <symbol id="i-purse" viewBox="0 0 48 48"><path d="M15 18c0-13 18-13 18 0" fill="none" stroke="#7a5433" stroke-width="3.500"/><path d="M9 18h30c4 7 6 13 4 19-1.500 4-5 5-9 5H14c-4 0-7.500-1-9-5-2-6 0-12 4-19z" fill="#d99a8b"/><path d="M9 18h30l1.500 3c-9 6-24 6-33 0z" fill="#c07f70"/><circle cx="24" cy="24" r="3.500" fill="#e6b867"/><circle cx="37" cy="38" r="7" fill="#e6b867"/><circle cx="37" cy="38" r="4" fill="#f3d08c"/></symbol>
@@ -74,17 +74,18 @@ nav a{flex:none;color:#fdf3e1;text-decoration:none;padding:14px;font-weight:500;
 @media(max-width:900px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 10px;align-items:start}.day>.dh{margin:6px 0 0;grid-row:1/99}.day .it{grid-column:2;margin:0 0 5px}.day p{grid-column:2;padding:5px 0}}
 @media(max-width:600px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:58px;padding:5px;align-items:flex-start}.cell span{width:9px;height:9px;padding:0;border-radius:50%;font-size:0;background:var(--soft)!important}.cell span.cls{background:var(--wood2)!important}.cell span.bad{background:var(--warn)!important}.cell{flex-flow:row wrap;align-content:flex-start}.cell b{width:100%}}
 </style>
-<nav aria-label="Các mục"><div><a href="#tong-quan">Tổng quan</a><a href="#viec">Việc cần làm</a><a href="#sales">Sales</a><a href="#hoc">Học tập</a><a href="#thu-chi">Thu chi</a><a href="#muc-tieu">Mục tiêu 2027</a><a href="#plan-tet">Plan Tết</a><a href="#lich">Lịch tháng</a></div></nav>
-<header class="band wood" id="tong-quan" style="padding-top:26px"><div class="in">
+<div id="bar" hidden><div><a href="#trang-chu"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 11L12 3l10 8M5 9v12h5v-7h4v7h5V9"/></svg>Trang chủ</a><strong id="pageName"></strong><div id="tools"></div></div></div>
+<header class="band wood" id="trang-chu" style="padding-top:26px"><div class="in">
   <div class="hero"><div><h1 aria-label="Bảng quản lý công việc của JULIE"><span aria-hidden="true">Bảng quản lý công việc của</span> <span class="jl" aria-hidden="true"><i style="--a:#fbdcd5;--f:#b0352b;--r:-7deg">J</i><i style="--a:#fbedcb;--f:#9a6408;--r:5deg">U</i><i style="--a:#e5edd8;--f:#4f6a35;--r:-4deg">L</i><i style="--a:#d9eeea;--f:#23716a;--r:6deg">I</i><i style="--a:#ebe2f3;--f:#6d4d91;--r:-5deg">E</i><svg class="hf"><use href="#s-flo"/></svg><svg class="hs" viewBox="0 0 24 24"><path d="M12 1c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" fill="#f3d08c"/></svg></span></h1><p class="soft" id="today" style="margin:8px 0 10px;font-weight:600"></p><p class="tag" id="sync" role="status">Đang tải dữ liệu…</p> <button id="backups">Sao lưu</button></div><svg class="scene" viewBox="0 0 460 150" role="img" aria-label="Kệ gỗ có chậu cây, tàu chở hàng, chồng sách và cốc cà phê">
 <path d="M10 4C90 30 170 30 230 8 300 32 380 30 450 4" fill="none" stroke="#ecd6b4" stroke-width="2"/><g><path d="M46 16l20 4-13 19z" fill="#fffaf0"/><path d="M100 23h21l-10 20z" fill="#d99a8b"/><path d="M158 22l20-4-6 21z" fill="#fffaf0"/><path d="M280 19l20 4-13 18z" fill="#94a36f"/><path d="M335 24h21l-10 20z" fill="#fffaf0"/><path d="M393 21l20-5-6 22z" fill="#d99a8b"/></g>
 <rect x="4" y="137" width="452" height="10" rx="5" fill="#5b3c23"/><rect x="4" y="137" width="452" height="4" rx="2" fill="#cfae84"/>
 <g><path d="M60 98C40 88 36 68 42 56c14 8 21 24 18 42z" fill="#7f8f5c"/><path d="M62 98c-4-24 2-42 14-50 8 16 2 38-14 50z" fill="#94a36f"/><path d="M63 100c8-20 22-28 38-26-4 16-20 27-38 26z" fill="#a9b684"/><path d="M58 101C44 104 28 98 22 86c14-3 30 2 36 15z" fill="#a9b684"/><path d="M36 100h50l-6 33c-.5 3-2 4-5 4H47c-3 0-4.500-1-5-4z" fill="#fffaf0"/><path d="M34 96h54v10H34z" fill="#f0dfc3"/><path d="M61 126c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#d99a8b"/></g>
 <g><rect x="140" y="86" width="22" height="17" rx="2" fill="#d99a8b"/><rect x="164" y="86" width="22" height="17" rx="2" fill="#94a36f"/><rect x="188" y="86" width="22" height="17" rx="2" fill="#e6b867"/><rect x="152" y="67" width="22" height="17" rx="2" fill="#fffaf0"/><rect x="176" y="67" width="22" height="17" rx="2" fill="#d99a8b"/><g stroke="#3b2a1c" stroke-opacity=".18" stroke-width="1.500"><path d="M146 89v11M151 89v11M156 89v11M170 89v11M175 89v11M180 89v11M194 89v11M199 89v11M204 89v11M182 70v11M187 70v11M192 70v11"/></g><path d="M214 104V70h20v34z" fill="#fffaf0"/><path d="M211 66h26v6h-26z" fill="#a9785a"/><circle cx="224" cy="82" r="4" fill="#a9c0bd"/><path d="M120 104h132c-3 19-12 33-24 33h-80c-14 0-25-14-28-33z" fill="#4c311c"/><path d="M121 109h130l-2 7H123z" fill="#fffaf0"/></g>
 <g><rect x="276" y="121" width="82" height="16" rx="4" fill="#a9785a"/><path d="M284 124h70v10h-70z" fill="#fffaf0"/><rect x="282" y="104" width="72" height="17" rx="4" fill="#94a36f"/><path d="M288 107h62v11h-62z" fill="#f8ecd6"/><rect x="278" y="88" width="76" height="16" rx="4" fill="#d99a8b"/><path d="M286 91h64v10h-64z" fill="#fffaf0"/><path d="M300 74l24-8 24 8-24 8z" fill="#3b2a1c"/><path d="M311 78v7c6 4 20 4 26 0v-7l-13 4z" fill="#59402b"/><path d="M345 75v10" stroke="#e6b867" stroke-width="2.500" stroke-linecap="round"/></g>
-<g><path d="M396 82c-6-7 6-11 0-19M410 82c-6-7 6-11 0-19" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><path d="M426 99c18-3 18 24-3 22" fill="none" stroke="#fffaf0" stroke-width="7"/><path d="M380 90h48v25c0 14-8 22-24 22s-24-8-24-22z" fill="#fffaf0"/><ellipse cx="404" cy="91" rx="24" ry="5" fill="#8a5a38"/><path d="M404 123c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#d99a8b"/></g></svg><svg class="sky" viewBox="0 0 330 96" aria-hidden="true"><use class="fly" href="#s-plane" x="60" y="20" width="150" height="60"/><use class="flt" href="#s-cloud" x="6" y="8" width="62" height="30" opacity=".85"/><use class="flt b" href="#s-cloud" x="236" y="50" width="76" height="36" opacity=".7"/><g fill="#f3d08c"><circle class="tw" cx="230" cy="16" r="3"/><circle class="tw b" cx="296" cy="28" r="2.500"/><circle class="tw" cx="36" cy="70" r="2.500"/><circle class="tw b" cx="262" cy="6" r="2"/></g></svg><div id="luck"></div></div>
+<g><path d="M396 82c-6-7 6-11 0-19M410 82c-6-7 6-11 0-19" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/><path d="M426 99c18-3 18 24-3 22" fill="none" stroke="#fffaf0" stroke-width="7"/><path d="M380 90h48v25c0 14-8 22-24 22s-24-8-24-22z" fill="#fffaf0"/><ellipse cx="404" cy="91" rx="24" ry="5" fill="#8a5a38"/><path d="M404 123c-9-6-6-12-3-12 2 0 3 1.500 3 2.500 0-1 1-2.500 3-2.500 3 0 6 6-3 12z" fill="#d99a8b"/></g></svg><svg class="sky" viewBox="0 0 330 96" aria-hidden="true"><use class="fly" href="#s-plane" x="60" y="20" width="150" height="60"/><use class="flt" href="#s-cloud" x="6" y="8" width="62" height="30" opacity=".85"/><use class="flt b" href="#s-cloud" x="236" y="50" width="76" height="36" opacity=".7"/><g fill="#f3d08c"><circle class="tw" cx="230" cy="16" r="3"/><circle class="tw b" cx="296" cy="28" r="2.500"/><circle class="tw" cx="36" cy="70" r="2.500"/><circle class="tw b" cx="262" cy="6" r="2"/></g></svg></div>
 </div></header>
-<div id="stats"></div>
+<main id="launcher" aria-label="Ứng dụng của Julie"><svg class="pet" aria-hidden="true"><use href="#s-cat"/></svg><a href="#tong-quan" style="--tile:#f9d6a5"><span><svg aria-hidden="true"><use href="#i-dash"/></svg></span>Tổng quan</a><a href="#viec" style="--tile:#dceac2"><span><svg aria-hidden="true"><use href="#i-list"/></svg></span>Việc cần làm</a><a href="#sales" style="--tile:#bde6e0"><span><svg aria-hidden="true"><use href="#i-ship"/></svg></span>Sales</a><a href="#hoc" style="--tile:#c7ddf2"><span><svg aria-hidden="true"><use href="#i-book"/></svg></span>Học tập</a><a href="#thu-chi" style="--tile:#f9c9cc"><span><svg aria-hidden="true"><use href="#i-purse"/></svg></span>Thu chi</a><a href="#muc-tieu" style="--tile:#dfd1f5"><span><svg aria-hidden="true"><use href="#i-goal"/></svg></span>Mục tiêu 2027</a><a href="#plan-tet" style="--tile:#ffcfb6"><span><svg aria-hidden="true"><use href="#i-tet"/></svg></span>Plan Tết</a><a href="#lich" style="--tile:#f9e6aa"><span><svg aria-hidden="true"><use href="#i-cal"/></svg></span>Lịch tháng</a></main>
+<div id="tong-quan" hidden><div id="stats"></div><div class="wrap"><div id="luck"></div></div></div>
 <div class="duo wrap"><section class="panel" id="tkb"><svg class="stk pin" aria-hidden="true"><use href="#s-pin"/></svg><svg class="stk bird" aria-hidden="true"><use href="#s-bird"/></svg><div class="head"><h2 id="ttTitle" style="font-size:23px">Thời khóa biểu</h2>
     <div class="row"><div class="seg" id="ttSeg"><button data-a="ttMode" data-v="week">Tuần</button><button data-a="ttMode" data-v="month">Tháng</button></div>
     <button data-a="ttGo" data-v="-1" aria-label="Lùi lại">‹</button><button data-a="ttGo" data-v="0">Hôm nay</button><button data-a="ttGo" data-v="1" aria-label="Tiến tới">›</button></div></div>
@@ -232,6 +233,38 @@ footer svg{display:block;width:100%;height:150px}
 @media(max-width:600px){.cell.cat1 b::after,.cell.hung b::after{content:none}.cell.cat1 b,.cell.hung b{width:26px;height:24px;justify-content:center;align-items:center;border-radius:8px;background:var(--q);color:#fff;margin:-2px 0 0 -3px}}
 @media(max-width:900px){.day{min-height:0;padding:6px 8px}}
 .tx b{flex:none}.panel h3[style]{font-size:17px!important}#stats em{white-space:nowrap}@media(min-width:1001px) and (max-width:1180px){body #stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>
+html{scroll-behavior:auto}
+body{min-height:100dvh;display:flex;flex-direction:column}
+body>[hidden],body #stats[hidden],#viec[hidden],#tkb[hidden],#luck[hidden]{display:none!important}
+body>.wrap,body>header,body>footer,#tong-quan,#bar{width:100%;flex:none}
+body #trang-chu.wood{padding:clamp(18px,4vh,50px) 5vw 74px!important}
+#trang-chu .in{max-width:1100px}
+#trang-chu .sky{right:282px;top:26px;width:160px}
+@media(max-width:1450px){#trang-chu .sky{display:none}}
+#launcher{width:min(930px,92%);margin:-36px auto 36px;padding:clamp(24px,5vh,58px) 4%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,5vh,50px) 8px;position:relative;background:#fffcf5;border:1px solid #ebddc6;border-radius:32px;box-shadow:0 8px 24px #75452712}
+#launcher .pet{width:74px;height:57px;position:absolute;right:24%;top:-53px;pointer-events:none}
+#launcher a{display:flex;align-items:center;flex-direction:column;gap:14px;color:#563721;font-weight:700;text-align:center;font-size:clamp(15px,1.45vw,19px);text-decoration:none;border-radius:20px;line-height:1.4}
+#launcher a span{display:grid;place-items:center;height:clamp(85px,8vw,110px);grid-template:100% / 100%;width:clamp(85px,8vw,110px);aspect-ratio:1;background:linear-gradient(145deg,#fff5,transparent),var(--tile);border-radius:27%;box-shadow:0 5px 0 color-mix(in srgb,var(--tile),#715042 17%),0 9px 15px #74553618,inset 0 2px 3px #fff7;transition:transform .18s}
+#launcher a svg{width:65%;height:65%;filter:drop-shadow(0 3px 1px #5b391b17)}
+#launcher a:hover span,#launcher a:focus-visible span{transform:translateY(-5px) rotate(-3deg)}
+#launcher a:active span{transform:translateY(3px)}
+#bar{position:sticky;top:0;z-index:30;background:#754b31;color:white}
+#bar #backups{color:#653d25}#bar>div,#bar a,#tools{display:flex;align-items:center;gap:12px}
+#bar>div{max-width:1300px;margin:auto;padding:12px max(14px,2vw)}
+#bar a{background:#fff3df;color:#653d25;padding:8px 14px;border-radius:14px;text-decoration:none;font-weight:700;gap:7px}
+#tools{margin-left:auto}#tools #backups,#tools #sync{margin:0}
+#tools #sync:not(.bad){background:transparent;color:#fff5df}
+body #stats{margin:26px auto 16px}
+body .duo.wrap{display:block;padding-top:0}
+body #bar:not([hidden])~.wrap:not([hidden]){margin-top:52px}
+#tong-quan .wrap{margin-bottom:0!important}
+#viec{max-width:850px;margin:auto}
+body footer{margin-top:auto}
+body footer svg{display:block;width:100%;height:clamp(70px,13vh,150px)}
+@media(max-width:760px){#trang-chu .scene{display:none}#trang-chu .hero{text-align:center}#launcher .pet{height:40px;width:52px;top:-37px;right:4%}#tools #sync:not(.bad){display:none}#bar>div{font-size:14px;gap:8px;flex-wrap:wrap}#bar a{padding:7px 9px}#bar #backups{font-size:12px;padding:5px 9px}#tools{flex-wrap:wrap}}
+@media(max-width:580px){#launcher{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px;gap:21px 6px;margin-bottom:12px;padding:23px 10px}#launcher a span{height:clamp(60px,9vh,78px);width:clamp(60px,9vh,78px)}#launcher a{gap:10px}#trang-chu h1>span:first-child{display:block;font-size:20px;margin-bottom:7px}#trang-chu h1{margin-bottom:7px}#trang-chu #today{font-size:13px}#trang-chu #sync{font-size:11px}body #trang-chu.wood{padding:15px 8px 65px!important}}
 </style>
 <footer aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"><g class="flt"><use href="#s-cloud" x="130" y="14" width="90" height="44"/><use href="#s-cloud" x="930" y="4" width="110" height="54"/></g><circle cx="600" cy="92" r="46" fill="#f3d08c" opacity=".8"/><path d="M0 104q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v50H0z" fill="#a9c9cf"/><use class="bob" href="#i-ship" x="545" y="28" width="104" height="104"/><use class="bob b" href="#i-ship" x="300" y="70" width="54" height="54"/><path d="M0 124q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v30H0z" fill="#7aa9b1"/><use href="#s-bird" x="800" y="40" width="40" height="32"/><path d="M1010 150c0-26 190-34 190-20v24h-190z" fill="#a9b684"/><use href="#s-cat" x="1060" y="68" width="100" height="66"/><path d="M0 128c60-14 180-6 190 26H0z" fill="#a9b684"/><use href="#s-flo" x="40" y="98" width="30" height="30"/><use href="#s-flo" x="84" y="108" width="24" height="24"/><use href="#i-leaf" x="100" y="84" width="76" height="40"/></svg></footer>
 <style>
@@ -579,7 +612,7 @@ const A={
  tick:b=>{const t=S.tasks.get(b.dataset.id);if(put('tasks',{...t,done:b.checked,doneAt:b.checked?T():''})===false)b.checked=!b.checked},
  vnav:b=>{U.vd=b.dataset.d===T()?'':b.dataset.d;R.voc()},vhide:()=>{U.vh=!U.vh;R.voc()},vshow:b=>{b.closest('li').classList.add('sh')},
  vok:b=>{const o=S.voc.get(b.dataset.id);put('voc',{...o,ok:o.ok?'':'1'})},
- vgo:b=>{U.vd=b.dataset.id===T()?'':b.dataset.id;R.voc();$('voc').scrollIntoView({block:'start'})},
+ vgo:b=>{U.vd=b.dataset.id===T()?'':b.dataset.id;R.voc();go('hoc');$('voc').scrollIntoView({block:'start'})},
  vsay:b=>{const x=S.voc.get(b.dataset.id),u=new SpeechSynthesisUtterance(x.w.replace(/\s*\([A-Z]+\)$/,'').replace(' / ',', '));u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)},
  st:b=>put('ship',{...S.ship.get(b.dataset.id),st:b.value}),
  called:b=>{const o=S.cust.get(b.dataset.id),nx=plus(T(),14);put('cust',{...o,care:nx,log:vn(T())+': đã liên hệ'+(o.log?'\n'+o.log:'')});toast('Đã ghi liên hệ hôm nay, hẹn lại '+vn(nx)+'.',()=>put('cust',o))},
@@ -595,7 +628,7 @@ const A={
  opT:b=>{U.op=U.op===b.dataset.id?'':b.dataset.id;R.money()},settle:b=>{const v=+b.dataset.b;open('pay',{who:b.dataset.n,dir:v>0?'in':'out',amt:Math.abs(v),pm:'bank',d:T()},true)},
  chip:b=>{const e=$('f-pp'),n=b.dataset.n;if($('f-sp').value==='fr')e.value=n;else if(!e.value.split(',').some(x=>nkey(x)===nkey(n)))e.value=(e.value.trim()?e.value.trim().replace(/,$/,'')+', ':'')+n;txUI()},
  ttMode:b=>{U.tt=b.dataset.v;R.tt()},ttGo:b=>{const v=+b.dataset.v;U.ttD=!v?T():U.tt==='week'?plus(U.ttD,7*v):moGo(U.ttD.slice(0,7),v)+'-01';R.tt()},
- day:b=>{U.cd=b.dataset.d;U.cm=U.cd.slice(0,7);R.cal();if(!b.closest('#cal'))$('lich').scrollIntoView();else if(innerWidth<981)$('dayBox').scrollIntoView({block:'nearest'})},
+ day:b=>{U.cd=b.dataset.d;U.cm=U.cd.slice(0,7);R.cal();if(!b.closest('#cal'))go('lich');else if(innerWidth<981)$('dayBox').scrollIntoView({block:'nearest'})},
  tab:b=>{U.tab=b.dataset.v;U.pg=0;R.sales()},pg:b=>{U.pg+=+b.dataset.v;R.sales();$('sales').scrollIntoView()},sj:b=>{U.sj=b.dataset.id;R.study()},
  mGo:b=>{U.m=+b.dataset.v?moGo(U.m,+b.dataset.v):T().slice(0,7);R.money()},pGo:b=>{U.pm=moGo(U.pm,+b.dataset.v);R.sales()},cGo:b=>{const v=+b.dataset.v;U.cm=v?moGo(U.cm,v):T().slice(0,7);U.cd=v?U.cm+'-01':T();R.cal()}
 };
@@ -607,8 +640,27 @@ function keep(){}
 
 
 let day=T();setInterval(()=>{if(day!==T()){const o=day;day=T();if(U.ttD===o)U.ttD=day;if(U.cd===o){U.cd=day;U.cm=day.slice(0,7)}render()}},60000);
-const NV=[...document.querySelectorAll('nav a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)NV.forEach(a=>a.setAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -85% 0px'});NV.forEach(a=>io.observe(document.querySelector(a.hash)));
-boot();
+const links=[...$('launcher').querySelectorAll('a')],home=$('trang-chu'),dock=$('sync').parentElement;
+function route(){
+ const app=links.find(a=>a.hash===location.hash),id=app?app.hash.slice(1):'trang-chu';
+ home.hidden=$('launcher').hidden=!!app;$('bar').hidden=!app;
+ $('pageName').textContent=app?.textContent||'';
+ document.title=app?app.textContent+' • JULIE':'Trang chủ • JULIE';
+ (app?$('tools'):dock).append($('sync'),$('backups'));
+ for(const a of links)$(a.hash.slice(1)).hidden=a!==app;
+ $('tkb').hidden=id!=='tong-quan';
+ $('tkb').parentElement.hidden=!['tong-quan','viec'].includes(id);
+ window.scrollTo(0,0)
+}
+function go(id){history.pushState(null,'','#'+id);route()}
+history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('#launcher a,#bar a,#stats a');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();go(a.hash.slice(1))
+});
+boot();route();
 }
 </script>
 </body>
