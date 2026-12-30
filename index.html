@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bảng quản lý công việc của JULIE</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Pacifico&family=Mali:wght@500;600;700&display=swap">
 <!-- Dữ liệu: db data/users/<id>/w/<kind>. Khách hàng = các dòng gốc trong w/base (chỉ đọc) + bản sửa trong w/cust (cùng id thì đè, {del:1} là đã xóa). -->
 <style>
@@ -163,7 +163,13 @@ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:1
 .cal{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:18px;align-items:start}#lich .month{background:var(--card);border-radius:14px;padding:12px}
 @media(max-width:980px){.cal{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="wrap" id="lich"><div class="panel"><svg class="stk bird" aria-hidden="true"><use href="#s-bird"/></svg><svg class="stk f1" aria-hidden="true"><use href="#s-flo"/></svg>
+<section class="wrap" id="lich">
+<div class="calModes" aria-label="Chọn kiểu lịch">
+<a href="#lich" id="creamTab"><svg aria-hidden="true"><use href="#i-cal"/></svg>Nâu kem</a>
+<a href="#lich-rose" id="roseTab"><svg aria-hidden="true"><use href="#s-flo"/></svg>Julie Rose Workspace</a>
+</div>
+<div id="rosePane" hidden><iframe id="roseFrame" title="Julie Rose Workspace"></iframe></div>
+<div class="panel" id="creamPane"><svg class="stk bird" aria-hidden="true"><use href="#s-bird"/></svg><svg class="stk f1" aria-hidden="true"><use href="#s-flo"/></svg>
   <div class="head"><div class="ttl"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h2 id="cTitle">Lịch tháng</h2></div><div class="row"><button data-a="cGo" data-v="-1" aria-label="Tháng trước">‹</button><button data-a="cGo" data-v="0">Hôm nay</button><button data-a="cGo" data-v="1" aria-label="Tháng sau">›</button><button class="pri" data-a="add" data-k="ev">Thêm sự kiện</button></div></div>
   <div class="chips" id="calF"></div><div class="cal"><div id="cal"></div><div class="card" id="dayBox"></div></div>
 </div></section>
@@ -266,6 +272,17 @@ body footer svg{display:block;width:100%;height:clamp(8.5vw,13vh,12.5vw)}
 @media(max-width:640px){body footer svg{height:80px}.shore-bird{transform:translateX(-100px)}.cat-shore{transform:translateX(calc(93.75vw - 600px))}}
 @media(max-width:760px){#trang-chu .scene{display:none}#trang-chu .hero{text-align:center}#launcher .pet{height:40px;width:52px;top:-37px;right:4%}#tools #sync:not(.bad){display:none}#bar>div{font-size:14px;gap:8px;flex-wrap:wrap}#bar a{padding:7px 9px}#bar #backups{font-size:12px;padding:5px 9px}#tools{flex-wrap:wrap}}
 @media(max-width:580px){#launcher{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:24px;gap:21px 6px;margin-bottom:12px;padding:23px 10px}#launcher a span{height:clamp(60px,9vh,78px);width:clamp(60px,9vh,78px)}#launcher a{gap:10px}#trang-chu h1>span:first-child{display:block;font-size:20px;margin-bottom:7px}#trang-chu h1{margin-bottom:7px}#trang-chu #today{font-size:13px}#trang-chu #sync{font-size:11px}body #trang-chu.wood{padding:15px 8px 65px!important}}
+#lich .calModes{display:flex;justify-content:center;gap:6px;margin:0 auto 34px;padding:5px;background:#fffcf5;border:1px solid #e7d8c5;border-radius:28px;width:fit-content;max-width:100%}
+.calModes a{border-radius:24px;display:flex;align-items:center;gap:7px;padding:9px 18px;font-weight:700;text-decoration:none;font-size:15px;color:#70452d}
+.calModes svg{width:23px;height:23px;flex:none}
+#roseTab{color:#93475d;background:#fbe6ea}
+#creamTab[aria-current=true]{background:#805135;color:white}
+#roseTab[aria-current=true]{background:#954d60;color:white}
+#rosePane[hidden],#creamPane[hidden]{display:none!important}
+#roseFrame{border:0;width:100%;height:calc(100dvh - 176px);min-height:380px;display:block;border-radius:22px;background:#211c1d}
+body #bar:not([hidden])~#lich.wrap:not([hidden]){margin-top:18px}
+#lich:has(#roseTab[aria-current=true]) .calModes{margin-bottom:14px}
+@media(max-width:600px){.calModes a{padding:8px 9px;font-size:clamp(11px,3.4vw,14px);gap:4px}.calModes svg{width:18px;height:18px}#roseFrame{border-radius:14px;height:calc(100dvh - 153px)}#lich:has(#roseTab[aria-current=true]){padding-inline:4px}}
 </style>
 <footer aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"><g class="flt"><use href="#s-cloud" x="130" y="14" width="90" height="44"/><use href="#s-cloud" x="930" y="4" width="110" height="54"/></g><circle cx="600" cy="92" r="46" fill="#f3d08c" opacity=".8"/><path d="M0 104q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v50H0z" fill="#a9c9cf"/><use class="bob" href="#i-ship" x="545" y="28" width="104" height="104"/><use class="bob b" href="#i-ship" x="300" y="70" width="54" height="54"/><path d="M0 124q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v30H0z" fill="#7aa9b1"/><use class="shore-bird" href="#s-bird" x="800" y="40" width="40" height="32"/><g class="cat-shore"><path d="M1010 150c0-26 190-34 190-20v24h-190z" fill="#a9b684"/><use href="#s-cat" x="1060" y="68" width="100" height="66"/></g><path d="M0 128c60-14 180-6 190 26H0z" fill="#a9b684"/><use href="#s-flo" x="40" y="98" width="30" height="30"/><use href="#s-flo" x="84" y="108" width="24" height="24"/><use href="#i-leaf" x="100" y="84" width="76" height="40"/></svg></footer>
 <style>
@@ -643,7 +660,8 @@ function keep(){}
 let day=T();setInterval(()=>{if(day!==T()){const o=day;day=T();if(U.ttD===o)U.ttD=day;if(U.cd===o){U.cd=day;U.cm=day.slice(0,7)}render()}},60000);
 const links=[...$('launcher').querySelectorAll('a')],home=$('trang-chu'),dock=$('sync').parentElement;
 function route(){
- const app=links.find(a=>a.hash===location.hash),id=app?app.hash.slice(1):'trang-chu';
+ const rose=location.hash==='#lich-rose';
+ const app=links.find(a=>a.hash===(rose?'#lich':location.hash)),id=app?app.hash.slice(1):'trang-chu';
  home.hidden=$('launcher').hidden=!!app;$('bar').hidden=!app;
  $('pageName').textContent=app?.textContent||'';
  document.title=app?app.textContent+' • JULIE':'Trang chủ • JULIE';
@@ -651,13 +669,31 @@ function route(){
  for(const a of links)$(a.hash.slice(1)).hidden=a!==app;
  $('tkb').hidden=id!=='tong-quan';
  $('tkb').parentElement.hidden=!['tong-quan','viec'].includes(id);
+ $('creamTab').setAttribute('aria-current',String(!rose));
+ $('roseTab').setAttribute('aria-current',String(rose));
+ $('creamPane').hidden=rose;$('rosePane').hidden=!rose;
+ $('sync').hidden=rose;
+ $('backups').onclick=rose?()=>$('roseFrame').contentDocument?.getElementById('backup')?.showModal():()=>$('backupDialog').showModal();
+ if(rose){
+  document.title='Lịch tháng • Julie Rose Workspace';
+  const frame=$('roseFrame');
+  if(!frame.hasAttribute('src')){
+   frame.onload=()=>{
+    const doc=frame.contentDocument,link=doc?.querySelector('footer a');
+    if(link){link.href='#';link.textContent='← Lịch nâu kem';link.onclick=e=>{e.preventDefault();go('lich')}}
+    const status=doc?.getElementById('status');
+    if(status)status.textContent='Rose lưu riêng với lịch nâu kem trên trình duyệt này';
+   };
+   frame.src='./rose/';
+  }
+ }
  window.scrollTo(0,0)
 }
 function go(id){history.pushState(null,'','#'+id);route()}
 history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
- const a=e.target.closest('#launcher a,#bar a,#stats a');
+ const a=e.target.closest('#launcher a,#bar a,#stats a,.calModes a');
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();go(a.hash.slice(1))
 });
