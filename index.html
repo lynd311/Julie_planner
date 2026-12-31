@@ -38,6 +38,7 @@ button:hover{background:var(--tint)}button.pri{background:var(--deep);border-col
 <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 13C18 8 11 8 5 10v28c6-2 13-2 19 3 6-5 13-5 19-3V10c-6-2-13-2-19 3z" fill="#a9785a"/><path d="M24 14c-5-4-11-4-16-3v24c5-1 11-1 16 3z" fill="#fffaf0"/><path d="M24 14c5-4 11-4 16-3v24c-5-1-11-1-16 3z" fill="#f8ecd6"/><path d="M12 18c3-.4 5 0 8 1.500M12 24c3-.4 5 0 8 1.500" fill="none" stroke="#cfae84" stroke-width="2.200" stroke-linecap="round"/><path d="M31 8h6v15l-3-3-3 3z" fill="#d99a8b"/></symbol>
 <symbol id="i-purse" viewBox="0 0 48 48"><path d="M15 18c0-13 18-13 18 0" fill="none" stroke="#7a5433" stroke-width="3.500"/><path d="M9 18h30c4 7 6 13 4 19-1.500 4-5 5-9 5H14c-4 0-7.500-1-9-5-2-6 0-12 4-19z" fill="#d99a8b"/><path d="M9 18h30l1.500 3c-9 6-24 6-33 0z" fill="#c07f70"/><circle cx="24" cy="24" r="3.500" fill="#e6b867"/><circle cx="37" cy="38" r="7" fill="#e6b867"/><circle cx="37" cy="38" r="4" fill="#f3d08c"/></symbol>
 <symbol id="i-cal" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="34" rx="8" fill="#f0dfc3"/><path d="M6 20v-3c0-5 3-8 8-8h20c5 0 8 3 8 8v3z" fill="#94a36f"/><path d="M15 5v8M33 5v8" stroke="#7a5433" stroke-width="3.500" stroke-linecap="round"/><g fill="#cfae84"><rect x="12" y="25" width="6" height="5" rx="1.500"/><rect x="21" y="25" width="6" height="5" rx="1.500"/><rect x="12" y="33" width="6" height="5" rx="1.500"/><rect x="30" y="25" width="6" height="5" rx="1.500"/></g><path d="M27.500 40c-7-5-5-9.500-2-9.500 1.200 0 2 1 2 1.700 0-.7.800-1.700 2-1.700 3 0 5 4.500-2 9.500z" fill="#d99a8b"/></symbol>
+<symbol id="i-chat" viewBox="0 0 48 48"><g stroke="#805143" stroke-width="2" stroke-linejoin="round"><path fill="#91cdc3" d="M23 19h13q10 0 10 10v1q0 6-5 9l1 6-8-5H23q-9 0-9-10t9-11Z"/><path fill="#fff4d6" d="M13 4h12q11 0 11 12T25 28h-9L6 34l2-8Q2 23 2 16 2 4 13 4Z"/></g><g fill="#865245"><circle cx="11" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><circle cx="27" cy="16" r="2.2"/></g><path d="M25 33q4 4 9-1" stroke="#65483e" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-friend" viewBox="0 0 48 48"><circle cx="17" cy="17" r="8" fill="#e8c39e"/><path d="M8.500 17c-1-13 18-13 17 0-4-1-6-3-7-6-2 4-5 6-10 6z" fill="#7a5433"/><path d="M4 41c0-10 5-14 13-14s13 4 13 14z" fill="#d99a8b"/><circle cx="33" cy="20" r="7" fill="#e8c39e"/><path d="M26 20c-1-11 15-11 14 0-5 0-8-2-9-4-1 2-3 4-5 4z" fill="#a9785a"/><path d="M22 41c0-9 4-12 11-12s11 3 11 12z" fill="#94a36f"/></symbol>
 <symbol id="i-leaf" viewBox="0 0 120 60"><path d="M4 52C35 48 75 34 114 8" fill="none" stroke="#94a36f" stroke-width="3" stroke-linecap="round"/><g fill="#a9b684"><path d="M28 47C22 34 28 26 38 22c3 11 0 20-10 25z"/><path d="M54 38c-5-13 1-21 11-25 3 11-1 20-11 25z"/><path d="M80 26C76 15 82 8 91 4c2 10-1 18-11 22z"/></g><g fill="#94a36f"><path d="M38 44c9 9 19 8 27 1-8-8-18-8-27-1z"/><path d="M66 33c9 8 19 6 26-2-9-7-19-6-26 2z"/></g></symbol>
 <symbol id="i-goal" viewBox="0 0 48 48"><path d="M3 43l14-22 8 11 7-9 13 20z" fill="#94a36f"/><path d="M17 21l5 7-4-1-3 3-3-2z" fill="#fffaf0"/><path d="M32 23V5" stroke="#7a5433" stroke-width="3" stroke-linecap="round"/><path d="M33.500 5c5-3 8 3 13 0v11c-5 3-8-3-13 0z" fill="#d99a8b"/><circle cx="9" cy="10" r="5" fill="#e6b867"/></symbol>
@@ -411,6 +412,8 @@ function boot(){
   last=localStorage.getItem(KEY);
   applyData(last?JSON.parse(last):initial(JSON.parse(localStorage.getItem(oldKey)||'[]')));
   if(!S.subj.has('speaking-with-nephew')&&!all('subj').some(x=>fold(x.n.trim())==='speaking with nephew'))S.subj.set('speaking-with-nephew',{id:'speaking-with-nephew',n:'Speaking with Nephew'});
+  const speaking=all('subj').find(x=>x.id==='speaking-with-nephew'||fold(x.n.trim())==='speaking with nephew');
+  if(speaking&&!speaking.chatIconV1){speaking.icon='i-chat';speaking.chatIconV1=true}
   ready=true;save();render()
  }catch{sync('Không đọc được dữ liệu. Hãy khôi phục bản sao hoặc kiểm tra quyền lưu.',true)}
 }
@@ -446,8 +449,8 @@ $('importAll').onchange=async e=>{
 
 
 /* ngày từ vựng đang xem: ngày đã chọn, hoặc hôm nay, hoặc ngày có từ gần nhất sắp tới */
-const studyIcons={'i-friend':'Hội thoại','i-book':'Sách','s-book':'Giáo trình','i-list':'Ghi chép','i-goal':'Mục tiêu','s-cat':'Mèo','s-bird':'Chim','s-flo':'Hoa','i-ship':'Tàu','i-dash':'Biểu đồ'};
-function chosenIcon(c){return Object.hasOwn(studyIcons,c.icon)?c.icon:c.id==='speaking-with-nephew'?'i-friend':'i-book'}
+const studyIcons={'i-chat':'Hội thoại','i-friend':'Bạn bè','i-book':'Sách','s-book':'Giáo trình','i-list':'Ghi chép','i-goal':'Mục tiêu','s-cat':'Mèo','s-bird':'Chim','s-flo':'Hoa','i-ship':'Tàu','i-dash':'Biểu đồ'};
+function chosenIcon(c){return Object.hasOwn(studyIcons,c.icon)?c.icon:c.id==='speaking-with-nephew'?'i-chat':'i-book'}
 const courseId=()=>{const id=location.hash.slice(5);return location.hash.startsWith('#hoc/')&&all('subj').some(c=>c.id===id)?id:''};
 const belongs=x=>!courseId()||x.subject===courseId();
 const vday=()=>{const ds=[...new Set(all('voc').filter(belongs).map(x=>x.d))].sort(),t=T();return ds.includes(U.vd)?U.vd:ds.find(x=>x>=t)||ds[ds.length-1]||t};
