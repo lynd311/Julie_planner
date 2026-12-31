@@ -284,6 +284,35 @@ body.roseOnly #bar:not([hidden])~#lich.wrap:not([hidden]){margin:0!important;pad
 .backStudy{display:inline-block;color:#8d4b42;font-weight:700;margin-bottom:15px;text-decoration:none}
 #notes{background:#fae5e5;border-radius:16px;padding:18px;overflow-wrap:anywhere}#notes h3{font-size:22px}#notes .note{background:#fffaf6;padding:6px 12px;border-radius:12px;margin:9px 0}
 #creamPane[hidden]{display:none!important}
+body.themed{
+ --deep:var(--accent);--bg:color-mix(in srgb,var(--pastel) 51%,#fffefa);
+ --card:color-mix(in srgb,var(--pastel) 9%,white);
+ --in:color-mix(in srgb,var(--pastel) 32%,white);
+ --line:color-mix(in srgb,var(--pastel) 78%,var(--accent));
+ --tint:color-mix(in srgb,var(--pastel) 68%,white);
+ --soft:color-mix(in srgb,var(--accent) 52%,#625654);
+ --ink:color-mix(in srgb,var(--accent) 35%,#332322);
+ --wood:var(--line);--wood2:var(--pastel);
+ background:var(--bg) radial-gradient(color-mix(in srgb,var(--accent) 17%,transparent) 1.25px,transparent 1.6px) 0 0/22px 22px;
+ color:var(--ink);accent-color:var(--accent)
+}
+body.themed #bar{color:var(--accent);background:var(--pastel);box-shadow:0 1px 0 #49352412,0 3px 14px #54372d08}
+body.themed #bar a,body.themed #bar #backups{background:var(--card);color:var(--accent)}
+body.themed #bar #sync:not(.bad){color:var(--accent)}
+#pageName{display:flex;align-items:center;gap:8px;font:800 20px 'Baloo 2',Mali,sans-serif}
+#pageName svg{width:32px;height:32px}
+body.themed .panel,body.themed dialog{background:var(--card);box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 9%,transparent)}
+body.themed :is(h2,h3,th,.backStudy,.gt b){color:var(--accent)}
+body.themed :is(.empty,.fld,.li input:not(:checked),.ck:not(:checked)){border-color:var(--line)}
+body.themed :is(.chips,.seg) button[aria-pressed=true],body.themed button.pri{background:var(--accent);color:white}
+body.themed button.pri:hover{filter:brightness(.9)}
+body.themed :is(.bar,.pbar,.iconChoices button){background:var(--tint)}
+body.themed :is(.bar i:not(.over),.pbar i){background:var(--accent)}
+body.themed .iconChoices button[aria-pressed=true]{border-color:var(--accent);background:var(--pastel)}
+body.themed #notes{background:var(--tint)}body.themed #notes .note{background:var(--card)}
+body.themed #roseFrame{background:#fff7e0}
+@media(max-width:600px){#pageName{font-size:16px;gap:4px}#pageName svg{width:23px;height:23px}body.themed #bar>div{gap:6px;padding:10px}body.themed #bar a{font-size:13px;gap:4px}}
+@media(max-width:365px){#pageName svg,body.themed #bar a svg{display:none}#pageName{font-size:14px}}
 </style>
 <footer aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"><g class="flt"><use href="#s-cloud" x="130" y="14" width="90" height="44"/><use href="#s-cloud" x="930" y="4" width="110" height="54"/></g><circle cx="600" cy="92" r="46" fill="#f3d08c" opacity=".8"/><path d="M0 104q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v50H0z" fill="#a9c9cf"/><use class="bob" href="#i-ship" x="545" y="28" width="104" height="104"/><use class="bob b" href="#i-ship" x="300" y="70" width="54" height="54"/><path d="M0 124q50-20 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v30H0z" fill="#7aa9b1"/><use class="shore-bird" href="#s-bird" x="800" y="40" width="40" height="32"/><g class="cat-shore"><path d="M1010 150c0-26 190-34 190-20v24h-190z" fill="#a9b684"/><use href="#s-cat" x="1060" y="68" width="100" height="66"/></g><path d="M0 128c60-14 180-6 190 26H0z" fill="#a9b684"/><use href="#s-flo" x="40" y="98" width="30" height="30"/><use href="#s-flo" x="84" y="108" width="24" height="24"/><use href="#i-leaf" x="100" y="84" width="76" height="40"/></svg></footer>
 <style>
@@ -704,7 +733,17 @@ function route(){
  const app=links.find(a=>a.hash===(rose?'#lich':location.hash.startsWith('#hoc/')?'#hoc':location.hash)),id=app?app.hash.slice(1):'trang-chu';
  home.hidden=$('launcher').hidden=!!app;$('bar').hidden=!app;
  if(id==='hoc'){U.vd='';U.vh=false;R.study();R.voc()}
- $('pageName').textContent=app?.textContent||'';
+ const tile=([...$('subj').querySelectorAll('a')].find(a=>a.hash===location.hash)||app);
+ const body=document.body;
+ body.classList.toggle('themed',!!app);
+ $('pageName').replaceChildren();
+ if(app){
+  const tint=tile.style.getPropertyValue('--tile').trim();
+  const shades={'#f9d6a5':'#905422','#dceac2':'#516d33','#bde6e0':'#206b64','#c7ddf2':'#375e88','#f9c9cc':'#984358','#dfd1f5':'#704c93','#ffcfb6':'#a04729','#f9e6aa':'#84590e','#f9c9d4':'#964760'};
+  body.style.setProperty('--pastel',tint);
+  body.style.setProperty('--accent',shades[tint]||'#745138');
+  $('pageName').append(tile.querySelector('svg').cloneNode(true),document.createTextNode(app.textContent));
+ }
  document.title=app?app.textContent+' • JULIE':'Trang chủ • JULIE';
  if(location.hash==='#hoc/lich-hoc')document.title='Lịch học • JULIE';if(location.hash==='#hoc/tu-vung')document.title='Từ vựng • JULIE';if(courseId())document.title=S.subj.get(courseId()).n+' • JULIE';
  (app?$('tools'):dock).append($('sync'),$('backups'));
@@ -718,7 +757,7 @@ function route(){
   const frame=$('roseFrame');
   if(!frame.hasAttribute('src')){
    frame.onload=refreshRose;
-   frame.src='./rose/?v=rose-julie-2';
+   frame.src='./rose/?v=butter-julie&theme=butter';
   }else refreshRose();
   frame.style.height='calc(100dvh - '+$('bar').offsetHeight+'px)';
  }
